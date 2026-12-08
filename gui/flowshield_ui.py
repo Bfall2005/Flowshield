@@ -33,6 +33,7 @@ class Ui_MainWindow(object):
         self.stackedWidget = QStackedWidget(self.centralwidget)
         self.stackedWidget.setObjectName(u"stackedWidget")
         self.stackedWidget.setStyleSheet(u"/* FlowShield background */\n"
+"\n"
 "QMainWindow,\n"
 "QWidget#centralwidget,\n"
 "QWidget#pageConfiguration,\n"
@@ -41,11 +42,13 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "/* Text and headings */\n"
+"\n"
 "QLabel {\n"
 "    color: #17324D;\n"
 "}\n"
 "\n"
 "/* Input fields */\n"
+"\n"
 "QSpinBox, QComboBox {\n"
 "    background-color: #FFFFFF;\n"
 "    color: #263746;\n"
@@ -56,11 +59,13 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "/* Highlight selected inputs */\n"
+"\n"
 "QSpinBox:focus, QComboBox:focus {\n"
 "    border: 2px solid #087F8C;\n"
 "}\n"
 "\n"
 "/* Run Simulation button */\n"
+"\n"
 "QPushButton#btnRunSimulation {\n"
 "    background-color: #087F8C;\n"
 "    color: white;\n"
@@ -72,14 +77,40 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "/* Hover effect */\n"
+"\n"
 "QPushButton#btnRunSimulation:hover {\n"
 "    background-color: #066773;\n"
 "}\n"
 "\n"
-"/* Button pressed */\n"
-"QPushButton#btnRunSimulat"
-                        "ion:pressed {\n"
+"/* Button pressed */"
+                        "\n"
+"\n"
+"QPushButton#btnRunSimulation:pressed {\n"
 "    background-color: #054F59;\n"
+"}\n"
+"\n"
+"/* Peak Alert heading */\n"
+"\n"
+"QLabel#lblPeakAlertTitle {\n"
+"    color: #9CA3AF;\n"
+"    font-size: 14px;\n"
+"	\n"
+"}\n"
+"\n"
+"/* Peak Alert value */\n"
+"\n"
+"QLabel#lblPeakAlert {\n"
+"    color: #087F8C;\n"
+"    font-size: 18px;\n"
+"    font-weight: bold;\n"
+"}\n"
+"\n"
+"/* Peak Alert container (optional) */\n"
+"\n"
+"QFrame#framePeakAlert {\n"
+"    background-color: #FFFFFF;\n"
+"    border: 1px solid #B8CDD5;\n"
+"    border-radius: 8px;\n"
 "}")
         self.pageConfirmation = QWidget()
         self.pageConfirmation.setObjectName(u"pageConfirmation")
@@ -188,6 +219,7 @@ class Ui_MainWindow(object):
         self.gridLayout.addWidget(self.label_3, 1, 0, 1, 1)
 
         self.comboDuration = QComboBox(self.frame_2)
+        self.comboDuration.addItem("")
         self.comboDuration.addItem("")
         self.comboDuration.addItem("")
         self.comboDuration.addItem("")
@@ -322,7 +354,7 @@ class Ui_MainWindow(object):
 
         self.frame_5 = QFrame(self.pageResults)
         self.frame_5.setObjectName(u"frame_5")
-        self.frame_5.setGeometry(QRect(700, 240, 301, 221))
+        self.frame_5.setGeometry(QRect(710, 230, 261, 231))
         self.frame_5.setStyleSheet(u"/* Heading labels */\n"
 "QLabel#lblDuration,\n"
 "QLabel#lblBladderState{\n"
@@ -346,8 +378,8 @@ class Ui_MainWindow(object):
 "}")
         self.frame_5.setFrameShape(QFrame.Shape.StyledPanel)
         self.frame_5.setFrameShadow(QFrame.Shadow.Raised)
-        self.gridLayout_2 = QGridLayout(self.frame_5)
-        self.gridLayout_2.setObjectName(u"gridLayout_2")
+        self.verticalLayout_6 = QVBoxLayout(self.frame_5)
+        self.verticalLayout_6.setObjectName(u"verticalLayout_6")
         self.verticalLayout_3 = QVBoxLayout()
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
         self.lblDuration = QLabel(self.frame_5)
@@ -361,7 +393,7 @@ class Ui_MainWindow(object):
         self.verticalLayout_3.addWidget(self.lbltime)
 
 
-        self.gridLayout_2.addLayout(self.verticalLayout_3, 0, 0, 1, 1)
+        self.verticalLayout_6.addLayout(self.verticalLayout_3)
 
         self.verticalLayout = QVBoxLayout()
         self.verticalLayout.setObjectName(u"verticalLayout")
@@ -376,7 +408,22 @@ class Ui_MainWindow(object):
         self.verticalLayout.addWidget(self.label_18)
 
 
-        self.gridLayout_2.addLayout(self.verticalLayout, 1, 0, 1, 1)
+        self.verticalLayout_6.addLayout(self.verticalLayout)
+
+        self.verticalLayout_5 = QVBoxLayout()
+        self.verticalLayout_5.setObjectName(u"verticalLayout_5")
+        self.peak_alert = QLabel(self.frame_5)
+        self.peak_alert.setObjectName(u"peak_alert")
+
+        self.verticalLayout_5.addWidget(self.peak_alert)
+
+        self.lblPeakAlert = QLabel(self.frame_5)
+        self.lblPeakAlert.setObjectName(u"lblPeakAlert")
+
+        self.verticalLayout_5.addWidget(self.lblPeakAlert)
+
+
+        self.verticalLayout_6.addLayout(self.verticalLayout_5)
 
         self.frame_4 = QFrame(self.pageResults)
         self.frame_4.setObjectName(u"frame_4")
@@ -468,7 +515,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stackedWidget.setCurrentIndex(0)
+        self.stackedWidget.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -496,7 +543,8 @@ class Ui_MainWindow(object):
         self.comboDuration.setItemText(5, QCoreApplication.translate("MainWindow", u"2 hours", None))
         self.comboDuration.setItemText(6, QCoreApplication.translate("MainWindow", u"5 hours", None))
         self.comboDuration.setItemText(7, QCoreApplication.translate("MainWindow", u"10 hours", None))
-        self.comboDuration.setItemText(8, QCoreApplication.translate("MainWindow", u"24 hours", None))
+        self.comboDuration.setItemText(8, QCoreApplication.translate("MainWindow", u"12 hours", None))
+        self.comboDuration.setItemText(9, QCoreApplication.translate("MainWindow", u"24 hours", None))
 
         self.label_9.setText(QCoreApplication.translate("MainWindow", u"Simulation Details", None))
         self.label_8.setText(QCoreApplication.translate("MainWindow", u"Reference Bladder Capacity", None))
@@ -512,6 +560,8 @@ class Ui_MainWindow(object):
         self.lbltime.setText(QCoreApplication.translate("MainWindow", u"1 hour", None))
         self.lblBladderState.setText(QCoreApplication.translate("MainWindow", u"Current Bladder State:", None))
         self.label_18.setText(QCoreApplication.translate("MainWindow", u"Filling", None))
+        self.peak_alert.setText(QCoreApplication.translate("MainWindow", u"Peak Alert", None))
+        self.lblPeakAlert.setText(QCoreApplication.translate("MainWindow", u"Urgent", None))
         self.label_12.setText(QCoreApplication.translate("MainWindow", u"Flowshield", None))
         self.btnBack.setText(QCoreApplication.translate("MainWindow", u"Back to Setup", None))
         self.btnRun.setText(QCoreApplication.translate("MainWindow", u"Run Again", None))

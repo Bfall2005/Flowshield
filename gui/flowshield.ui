@@ -22,6 +22,7 @@
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="styleSheet">
        <string notr="true">/* FlowShield background */
+
 QMainWindow,
 QWidget#centralwidget,
 QWidget#pageConfiguration,
@@ -30,11 +31,13 @@ QWidget#pageResults {
 }
 
 /* Text and headings */
+
 QLabel {
     color: #17324D;
 }
 
 /* Input fields */
+
 QSpinBox, QComboBox {
     background-color: #FFFFFF;
     color: #263746;
@@ -45,11 +48,13 @@ QSpinBox, QComboBox {
 }
 
 /* Highlight selected inputs */
+
 QSpinBox:focus, QComboBox:focus {
     border: 2px solid #087F8C;
 }
 
 /* Run Simulation button */
+
 QPushButton#btnRunSimulation {
     background-color: #087F8C;
     color: white;
@@ -61,17 +66,43 @@ QPushButton#btnRunSimulation {
 }
 
 /* Hover effect */
+
 QPushButton#btnRunSimulation:hover {
     background-color: #066773;
 }
 
 /* Button pressed */
+
 QPushButton#btnRunSimulation:pressed {
     background-color: #054F59;
+}
+
+/* Peak Alert heading */
+
+QLabel#lblPeakAlertTitle {
+    color: #9CA3AF;
+    font-size: 14px;
+	
+}
+
+/* Peak Alert value */
+
+QLabel#lblPeakAlert {
+    color: #087F8C;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Peak Alert container (optional) */
+
+QFrame#framePeakAlert {
+    background-color: #FFFFFF;
+    border: 1px solid #B8CDD5;
+    border-radius: 8px;
 }</string>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>1</number>
       </property>
       <widget class="QWidget" name="pageConfirmation">
        <property name="styleSheet">
@@ -317,6 +348,11 @@ QPushButton#btnRunSimulation:pressed {
             <item>
              <property name="text">
               <string>10 hours</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>12 hours</string>
              </property>
             </item>
             <item>
@@ -571,10 +607,10 @@ QLabel#lblAlertStatus {
        <widget class="QFrame" name="frame_5">
         <property name="geometry">
          <rect>
-          <x>700</x>
-          <y>240</y>
-          <width>301</width>
-          <height>221</height>
+          <x>710</x>
+          <y>230</y>
+          <width>261</width>
+          <height>231</height>
          </rect>
         </property>
         <property name="styleSheet">
@@ -606,8 +642,8 @@ QLabel#label_18{
         <property name="frameShadow">
          <enum>QFrame::Shadow::Raised</enum>
         </property>
-        <layout class="QGridLayout" name="gridLayout_2">
-         <item row="0" column="0">
+        <layout class="QVBoxLayout" name="verticalLayout_6">
+         <item>
           <layout class="QVBoxLayout" name="verticalLayout_3">
            <item>
             <widget class="QLabel" name="lblDuration">
@@ -625,7 +661,7 @@ QLabel#label_18{
            </item>
           </layout>
          </item>
-         <item row="1" column="0">
+         <item>
           <layout class="QVBoxLayout" name="verticalLayout">
            <item>
             <widget class="QLabel" name="lblBladderState">
@@ -638,6 +674,24 @@ QLabel#label_18{
             <widget class="QLabel" name="label_18">
              <property name="text">
               <string>Filling</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_5">
+           <item>
+            <widget class="QLabel" name="peak_alert">
+             <property name="text">
+              <string>Peak Alert</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblPeakAlert">
+             <property name="text">
+              <string>Urgent</string>
              </property>
             </widget>
            </item>

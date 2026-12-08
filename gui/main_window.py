@@ -25,6 +25,7 @@ DURATION_OPTIONS = {
     "2 hours": 7200,
     "5 hours": 18000,
     "10 hours": 36000,
+    "12 hours": 43200,
     "24 hours": 86400,
 }
 
@@ -77,7 +78,7 @@ class FlowShieldGUI:
         self.btn_run_again.clicked.connect(self.run_again)
 
         #Initialize MATLAB graph
-        self.figure = Figure(figsize=(6, 4))
+        self.figure = Figure(figsize=(6, 4), layout="constrained")
         self.canvas = FigureCanvasQTAgg(self.figure)
 
         graph_layout = QVBoxLayout(self.window.graphContainer)
@@ -145,10 +146,8 @@ class FlowShieldGUI:
         )
 
         # Final alert from the Stateflow output.
-        alert_text = results["final_alert"]
-        if results["peak_alert"] != results["final_alert"]:
-            alert_text += f" (peak: {results['peak_alert']})"
-        self.window.lblAlertStatus.setText(alert_text)
+        self.window.lblAlertStatus.setText(results["final_alert"])
+        self.window.lblPeakAlert.setText(results["peak_alert"])
 
         self.window.lbltime.setText(self.duration_text)
 
@@ -160,21 +159,20 @@ class FlowShieldGUI:
         # t = results["time_to_urgent"]
         # self.window.lbltime.setText("Not reached" if t is None else f"{t:.0f} s")
 
-        #Update Matplotlib graph with results
-        self.update_graph(results)
-
         #Switch to Results page
         self.pages.setCurrentIndex(1)
+
+        #Update Matplotlib graph with results
+        self.update_graph(results)
 
     def on_simulation_failed(self, message):
 
         self._reset_run_button()
 
-        QMessageBox.critical(
-            self.window,
-            "Simulation Error",
-            f"MATLAB/Simulink failed:\n{message}"
-        )
+        print(f"MATLAB Simulation Error: {message}") 
+
+        QMessageBox.critical(self.window,"Simulation Error", message)
+
 
     def _reset_run_button(self):
         self.btn_run_simulation.setEnabled(True)
@@ -184,6 +182,19 @@ class FlowShieldGUI:
 
         times = results["times"]
         volumes = results["volumes"]
+
+        duration = DURATION_OPTIONS[self.duration_text]
+
+        if duration >= 3600:
+            times = [t / 3600 for t in times]
+            time_label = "Time (hours)"
+
+        elif duration >= 60:
+            times = [t / 60 for t in times]
+            time_label = "Time (minutes)"
+
+        else:
+            time_label = "Time (seconds)"
 
         # Clear previous graph
         self.figure.clear()
@@ -217,14 +228,13 @@ class FlowShieldGUI:
 
         # Graph formatting
         ax.set_title("FlowShield Bladder Volume Simulation")
-        ax.set_xlabel("Time (seconds)")
+        ax.set_xlabel(time_label)
         ax.set_ylabel("Bladder Volume (mL)")
 
         ax.legend()
         ax.grid(True, alpha=0.3)
 
-        self.figure.tight_layout()
-        self.canvas.draw()
+        self.canvas.draw_idle()
 
     def back_to_setup(self):
         self.pages.setCurrentIndex(0)
